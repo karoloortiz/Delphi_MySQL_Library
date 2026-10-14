@@ -149,8 +149,8 @@ end;
 
 function TDynamicTable.buildDropTableSQL: string;
 const
-  DROP_TEMPORARY_TABLE_TEMPLATE = 'DROP TEMPORARY TABLE %s';
-  DROP_TABLE_TEMPLATE = 'DROP TABLE %s';
+  DROP_TEMPORARY_TABLE_TEMPLATE = 'DROP TEMPORARY TABLE IF EXISTS %s';
+  DROP_TABLE_TEMPLATE = 'DROP TABLE IF EXISTS %s';
 var
   _template: string;
 begin
@@ -237,7 +237,10 @@ destructor TDynamicTable.destroy;
 begin
   if (_tableType = TTableType.temporary) then
   begin
-    drop;
+    try
+      drop;
+    except
+    end;
   end;
   inherited;
 end;
